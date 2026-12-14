@@ -1,0 +1,100 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+    background: url("./background.jpg") no-repeat center center fixed;
+    background-size: cover;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    text-align: center;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 16px;
+}
+
+h1{
+    display: inline-block;
+    max-width: 100%;
+    padding: 12px clamp(16px, 5vw, 40px);
+    border: 4px solid white;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffb6c1, #b6ffc0);
+    color: white;
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    text-shadow: 1px 2px 0 #e783a5;
+    box-shadow: 0 0 0 5px #ffb6c1, 0 8px 14px rgba(80, 35, 55, 0.25);
+}
+
+hr{
+    width: min(100%, 500px);
+    height: 2px;
+    background-color:white;
+    border: none;
+}
+
+#game-board{
+    width: min(90vw, 55dvh, 450px);
+    aspect-ratio: 1;
+    margin: 0 auto;
+    background-color:lightpink;
+    color: white;
+    border: 6px solid white;
+    border-radius: 10px;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+
+.game-cell{
+    border: clamp(3px, 1vw, 6px) solid white;
+    border-radius: 2px;
+    font-size: clamp(1.75rem, min(14vw, 11dvh), 6.25rem);
+    font-weight: bold;
+    line-height: 1;
+    background: linear-gradient(135deg, #ffb6c1, #b6ffc0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.1s ease, background 0.2s ease;
+}
+
+.game-cell:active{
+    transform: scale(0.95);
+}
+
+.winning-game-cell{
+    background: white;
+    color:lightpink;
+}
+
+#restart-button{
+    height: 50px;
+    width: min(100%, 150px);
+    border: 5px solid white;
+    border-radius: 10px;
+    background-color: lightpink;
+    color: white;
+    font-size: 20px;
+    margin-top: 20px;
+}
+
+@media (max-width: 480px){
+    body{
+        background-attachment: scroll;
+        padding: 12px;
+    }
+
+    #game-board{
+        border-width: 4px;
+    }
+
+    .game-cell{
+        border-width: 4px;
+    }
+}
